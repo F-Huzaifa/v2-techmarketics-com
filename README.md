@@ -4,8 +4,7 @@ Implement exactly the screenshot and nothing else
 
 This project was built with [Lovable](https://lovable.dev).
 
-**Live app**: https://tech-market-showcase.lovable.app
-
+**Live app**: https://v2-tech-marketics-com.lovable.app
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d0b7ff97-993c-46fd-a697-54dcda980dee).
