@@ -1,4 +1,4 @@
-# Tech Market Showcase
+# V2 - Tech Marketics
 
 Implement exactly the screenshot and nothing else
 
