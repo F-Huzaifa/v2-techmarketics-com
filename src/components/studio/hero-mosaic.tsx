@@ -1,4 +1,5 @@
-// Pixel mosaic artwork for the hero. Each row is a string: "." empty, "g" grey, "l" lime, "v" violet.
+// A fixed nine-column composition keeps every tile on the same geometric grid.
+// "." reserves negative space, "g" is neutral, "l" is lime, "v" is violet.
 const map = [
   "....l.ll.",
   "..ggllllg",
@@ -11,17 +12,14 @@ const map = [
 ];
 
 export function HeroMosaic() {
-  let i = 0;
   return (
-    <div className="hero-mosaic" aria-hidden="true">
+    <div className="hero-mosaic" aria-hidden="true" data-testid="hero-mosaic">
       {map.flatMap((row, r) =>
         row.split("").map((cell, c) => {
-          const delay = (i++ % 17) * 45 + r * 30;
           return (
             <span
               key={`${r}-${c}`}
               className={`mosaic-cell mosaic-${cell}`}
-              style={{ animationDelay: `${delay}ms` }}
             />
           );
         }),

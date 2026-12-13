@@ -1813,6 +1813,8 @@
   --hero-violet: oklch(0.78 0.11 280);
   --hero-violet-soft: oklch(0.92 0.045 280);
   --hero-lime-soft: oklch(0.95 0.09 124);
+  --hero-tile-neutral: oklch(0.935 0.006 110);
+  --hero-grid-dot: color-mix(in oklab, var(--muted-foreground) 28%, transparent);
 }
 .hero-frame {
   margin-top: 28px;
@@ -1859,10 +1861,13 @@
 .hero-frame .hero-description { max-width: 460px; }
 .hero-art {
   position: relative;
-  padding: 24px;
-  background-image: radial-gradient(var(--muted-foreground) 1px, transparent 1.4px);
-  background-size: 44px 44px;
-  background-position: 22px 22px;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  padding: 22px;
+  background-image: radial-gradient(var(--hero-grid-dot) 0.8px, transparent 1px);
+  background-size: 36px 36px;
+  background-position: center;
   border-radius: 14px;
 }
 .hero-art::before {
@@ -1875,23 +1880,23 @@
 .hero-mosaic {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(9, 1fr);
+  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 3px;
   aspect-ratio: 9 / 8;
+  animation: mosaic-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 .mosaic-cell {
-  border-radius: 12px;
-  animation: mosaic-pop 0.6s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+  min-width: 0;
+  min-height: 0;
+  border-radius: 23%;
 }
-.mosaic-g { background: var(--muted); outline: 1px solid color-mix(in oklab, var(--border) 60%, transparent); outline-offset: -1px; }
+.mosaic-g { background: var(--hero-tile-neutral); }
 .mosaic-l { background: var(--accent); }
 .mosaic-v { background: var(--hero-violet); }
-.mosaic-l:nth-of-type(3n) { animation: mosaic-pop 0.6s both, mosaic-breathe 4s 1.5s ease-in-out infinite; }
-@keyframes mosaic-pop {
-  from { opacity: 0; transform: scale(0.4); }
-  to { opacity: 1; transform: scale(1); }
-}
-@keyframes mosaic-breathe {
-  50% { filter: brightness(1.08); transform: scale(0.92); }
+@keyframes mosaic-reveal {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 .hero-strip {
   display: grid;
@@ -1939,7 +1944,7 @@
   .hero-art { max-width: 420px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mosaic-cell { animation: none !important; }
+  .hero-mosaic { animation: none !important; }
 }
 .hero { padding-top: 24px; }
 .hero-frame .hero-badge { display: inline-flex; }
