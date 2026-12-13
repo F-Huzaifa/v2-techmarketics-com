@@ -1810,10 +1810,11 @@
 
 /* ---------- Framed hero (pixel-mosaic edition) ---------- */
 :root {
-  --hero-violet: oklch(0.78 0.11 280);
-  --hero-violet-soft: oklch(0.92 0.045 280);
-  --hero-lime-soft: oklch(0.95 0.09 124);
-  --hero-tile-neutral: oklch(0.935 0.006 110);
+  --hero-violet: oklch(0.77 0.12 284);
+  --hero-violet-soft: oklch(0.915 0.048 284);
+  --hero-lime-soft: oklch(0.955 0.085 124);
+  --hero-tile-neutral: oklch(0.958 0.002 260);
+  --hero-grid-line: color-mix(in oklab, var(--foreground) 7%, transparent);
   --hero-grid-dot: color-mix(in oklab, var(--muted-foreground) 28%, transparent);
 }
 .hero-frame {
@@ -1879,21 +1880,23 @@
 }
 .hero-mosaic {
   position: relative;
-  display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
-  grid-template-rows: repeat(8, minmax(0, 1fr));
-  gap: 3px;
-  aspect-ratio: 9 / 8;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
   animation: mosaic-reveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
-.mosaic-cell {
-  min-width: 0;
-  min-height: 0;
-  border-radius: 23%;
+/* A same-colour hairline stroke closes antialiasing seams between fused tiles. */
+.mosaic-shape { stroke-width: 1.5; stroke-linejoin: round; }
+.mosaic-g { fill: var(--hero-tile-neutral); stroke: var(--hero-tile-neutral); }
+.mosaic-l { fill: var(--accent); stroke: var(--accent); }
+.mosaic-v { fill: var(--hero-violet); stroke: var(--hero-violet); }
+.mosaic-lines {
+  fill: none;
+  stroke: var(--hero-grid-line);
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
 }
-.mosaic-g { background: var(--hero-tile-neutral); }
-.mosaic-l { background: var(--accent); }
-.mosaic-v { background: var(--hero-violet); }
 @keyframes mosaic-reveal {
   from { opacity: 0; transform: translateY(12px); }
   to { opacity: 1; transform: translateY(0); }
