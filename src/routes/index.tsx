@@ -33,6 +33,7 @@ import {
   SheetClose,
 } from "@/components/ui/sheet";
 import { ProjectPreview } from "@/components/studio/project-preview";
+import { HeroMosaic } from "@/components/studio/hero-mosaic";
 import { InquiryForm } from "@/components/studio/inquiry-form";
 import {
   categories,
@@ -276,56 +277,66 @@ function Index() {
       </header>
       <main id="top">
         <section className="hero studio-container" aria-labelledby="hero-title">
-          <div className="hero-top hero-enter">
-            <div className="eyebrow hero-badge">
-              <span className="eyebrow-dot" />
-              BENGALURU · GLOBAL DIGITAL STUDIO
+          <div className="hero-frame hero-enter">
+            <div className="hero-main">
+              <div>
+                <div className="eyebrow hero-badge">
+                  <span className="eyebrow-dot" />
+                  Tech Marketics™ · BENGALURU · GLOBAL DIGITAL STUDIO
+                </div>
+                <h1 id="hero-title">
+                  We build brands
+                  <span className="hero-glyph" aria-hidden="true">
+                    <i /><i /><i /><i /><i /><i />
+                  </span>
+                  <br />
+                  <span className="hero-pill hero-pill-lime">digital products</span> &amp;
+                  <br />
+                  <span className="hero-pill hero-pill-violet">measurable growth.</span>
+                </h1>
+                <p className="hero-description">
+                  Tech Marketics brings together performance marketing, web &amp; app engineering,
+                  brand design, and video production under one unified studio—helping ambitious
+                  businesses scale with clarity and speed.
+                </p>
+                <div className="hero-actions">
+                  <Button variant="outline" className="work-link" asChild>
+                    <a href="#work">
+                      View Selected Work <ArrowRight />
+                    </a>
+                  </Button>
+                </div>
+              </div>
+              <div className="hero-art">
+                <HeroMosaic />
+              </div>
             </div>
-            <div className="availability">
-              <span className="eyebrow-dot" />
-              OPEN FOR AMBITIOUS PROJECTS
-            </div>
-          </div>
-          <h1 id="hero-title" className="hero-enter">
-            We Build Brands,
-            <br />
-            Digital Products &<br />
-            <span className="growth">Measurable Growth.</span>
-          </h1>
-          <div className="hero-bottom hero-enter">
-            <div>
-              <p className="hero-description">
-                Tech Marketics brings together performance marketing, web & app engineering, brand
-                design, and video production under one unified studio—helping ambitious businesses
-                scale with clarity and speed.
-              </p>
-              <div className="hero-actions">
+            <div className="hero-strip">
+              <div className="hero-strip-cta">
                 <Button variant="studio" asChild>
                   <a href="#contact">
                     Start a Project <ArrowUpRight />
                   </a>
                 </Button>
-                <Button variant="outline" className="work-link" asChild>
-                  <a href="#work">
-                    View Selected Work <ArrowRight />
-                  </a>
-                </Button>
               </div>
-            </div>
-            <div className="hero-signature">
-              <span>Tech Marketics™</span>GROWTH · TECH · DESIGN & MEDIA
-              <br />
-              12.9716° N &nbsp; 77.5946° E
+              {[
+                { icon: Layers3, title: "Four disciplines", text: "Growth, engineering, brand and media under one roof.", href: "#services" },
+                { icon: Target, title: "Built for ROI", text: "Every launch tracked against real leads and revenue.", href: "#why-us" },
+                { icon: Sparkles, title: "See our work", text: "Concept projects across six industries.", href: "#work" },
+              ].map((f) => (
+                <a href={f.href} className="hero-feature" key={f.title}>
+                  <span className="hero-feature-icon"><f.icon /></span>
+                  <span>
+                    <strong>{f.title} <ArrowRight /></strong>
+                    <p>{f.text}</p>
+                  </span>
+                </a>
+              ))}
             </div>
           </div>
-          <div className="hero-disciplines">
-            {services.map((service) => (
-              <a href="#services" className="discipline" key={service.number}>
-                <span>{service.number} /</span>
-                {service.short}
-                <ArrowUpRight />
-              </a>
-            ))}
+          <div className="hero-below availability">
+            <span className="flex items-center gap-2"><span className="eyebrow-dot" />OPEN FOR AMBITIOUS PROJECTS</span>
+            <span>12.9716° N · 77.5946° E</span>
           </div>
         </section>
         <section id="services" className="studio-section studio-container">
