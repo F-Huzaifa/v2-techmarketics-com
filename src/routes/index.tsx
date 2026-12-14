@@ -287,7 +287,12 @@ function Index() {
                 <h1 id="hero-title">
                   We build brands
                   <span className="hero-glyph" aria-hidden="true">
-                    <i /><i /><i /><i /><i /><i />
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                    <i />
+                    <i />
                   </span>
                   <br />
                   <span className="hero-pill hero-pill-lime">digital products</span> &amp;
@@ -320,14 +325,33 @@ function Index() {
                 </Button>
               </div>
               {[
-                { icon: Layers3, title: "Four disciplines", text: "Growth, engineering, brand and media under one roof.", href: "#services" },
-                { icon: Target, title: "Built for ROI", text: "Every launch tracked against real leads and revenue.", href: "#why-us" },
-                { icon: Sparkles, title: "See our work", text: "Concept projects across six industries.", href: "#work" },
+                {
+                  icon: Layers3,
+                  title: "Four disciplines",
+                  text: "Growth, engineering, brand and media under one roof.",
+                  href: "#services",
+                },
+                {
+                  icon: Target,
+                  title: "Built for ROI",
+                  text: "Every launch tracked against real leads and revenue.",
+                  href: "#why-us",
+                },
+                {
+                  icon: Sparkles,
+                  title: "See our work",
+                  text: "Concept projects across six industries.",
+                  href: "#work",
+                },
               ].map((f) => (
                 <a href={f.href} className="hero-feature" key={f.title}>
-                  <span className="hero-feature-icon"><f.icon /></span>
+                  <span className="hero-feature-icon">
+                    <f.icon />
+                  </span>
                   <span>
-                    <strong>{f.title} <ArrowRight /></strong>
+                    <strong>
+                      {f.title} <ArrowRight />
+                    </strong>
                     <p>{f.text}</p>
                   </span>
                 </a>
@@ -335,7 +359,10 @@ function Index() {
             </div>
           </div>
           <div className="hero-below availability">
-            <span className="flex items-center gap-2"><span className="eyebrow-dot" />OPEN FOR AMBITIOUS PROJECTS</span>
+            <span className="flex items-center gap-2">
+              <span className="eyebrow-dot" />
+              OPEN FOR AMBITIOUS PROJECTS
+            </span>
             <span>12.9716° N · 77.5946° E</span>
           </div>
         </section>
