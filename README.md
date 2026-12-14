@@ -1,25 +1,14 @@
-# V2 - Tech Marketics
+# Tech Marketics
 
-Implement exactly the screenshot and nothing else
+Official website for **Tech Marketics™** — a Bengaluru digital studio unifying performance marketing, web & app engineering, brand identity, and video production.
 
-This project was built with [Lovable](https://lovable.dev).
+## Local Development
 
-**Live app**: https://v2-tech-marketics-com.lovable.app
-## Build with Lovable
-
-Continue developing this project in the [Lovable editor](https://lovable.dev/projects/d0b7ff97-993c-46fd-a697-54dcda980dee).
-
-- **Ship faster**: describe what you want to build and Lovable handles the code.
-- **Stay in sync**: every change made in Lovable is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into Lovable, ready for your next prompt.
-
-## Development
-
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Requires Node.js (v22+) and npm.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+git clone <your-repository-url>
+cd v2-techmarketics-com
+npm install
 npm run dev
 ```
